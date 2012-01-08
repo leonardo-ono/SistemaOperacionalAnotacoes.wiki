@@ -7,34 +7,50 @@
 
 ## Criando boot com programa simples pelo pendrive ##
 
+
 ### Preparando o pendrive ###
+
 * Coloque o pendrive vazio e use **dmesg** para saber em qual device (sdb, etct) foi criado;
-* Utilizar o **fdisk** para recriar a particao:
+* Utilizar o **fdisk** para excluir todas partições:
 ```
 fdisk    
 p -> listar todas particoes    
 d -> excluir (exclua todas particoes)    
-n -> criar uma nova particao    
-a -> marcar a nova particao como "bootavel", tem que estar com um "*" no campo tBoot    
-t -> alterar o sistema de arquivo. Usei "b" W95 FAT32    
 w -> salvar alteracoes e sair do fdisk    
-```
-
-* Supondo que device foi criado como sdb, vamos agora formatar o pendrive:
-```
-umount /dev/sdb -> antes de formatar, precisa desmontar ???    
-sudo mkfs.vfat /dev/sdb1 -> formata o pendrive (sdb1 = pendrive da particao 1 que acabamos de criar)     
 ```
 
 
 ### Escrevendo o código em Assembly a ser executado no boot ###
+
+* Utilizando um editor de texto, digitar o codigo abaixo e salvar como **boot.asm**:
 ```
 bits 16
 org 7c00h
 
     jmp inicio
-      
-    texto db "S I S T E M A   O P E R A C I O N A L   T E S T E "
+	nop				; Pad out before disk description
+
+OEMLabel		db "XXXXXXXX"	; Disk label
+BytesPerSector		dw 512		; Bytes per sector
+SectorsPerCluster	db 1		; Sectors per cluster
+ReservedForBoot		dw 1		; Reserved sectors for boot record
+NumberOfFats		db 2		; Number of copies of the FAT
+RootDirEntries		dw 224		; Number of entries in root dir
+					; (224 * 32 = 7168 = 14 sectors to read)
+LogicalSectors		dw 2880		; Number of logical sectors
+MediumByte		db 0F0h		; Medium descriptor byte
+SectorsPerFat		dw 9		; Sectors per FAT
+SectorsPerTrack		dw 18		; Sectors per track (36/cylinder)
+Sides			dw 2		; Number of sides/heads
+HiddenSectors		dd 0		; Number of hidden sectors
+LargeSectors		dd 0		; Number of LBA sectors
+DriveNo			dw 0		; Drive No: 0
+Signature		db 41		; Drive signature: 41 for floppy
+VolumeID		dd 00000000h	; Volume ID: any number
+VolumeLabel		db "TESTEOS    "; Volume Label: any 11 chars
+FileSystem		db "FAT12   "	; File system type: don't change!
+                           
+    texto db "- - - > S I S T E M A   O P E R A C I O N A L   T E S T E "
     textoLen equ ($-texto)
       
 inicio:
@@ -51,5 +67,21 @@ inicio:
     cld
     rep movsb
     
-    jmp $     
+    jmp $        
+
+	times 510-($-$$) db 0	; Pad remainder of boot sector with zeros
+	dw 0AA55h		; Boot signature (DO NOT CHANGE!)
 ```
+
+* compilar com:
+```
+nasm -f bin -o boot.bin boot.asm
+```
+
+* salvar no pendrive com:
+```
+sudo dd conv=notrunc if=boot.bin of=/dev/sdb
+```
+
+* Agora, basta reiniciar o computador e fazer o boot pelo pendrive.
+ 
