@@ -85,3 +85,9 @@ sudo dd conv=notrunc if=boot.bin of=/dev/sdb
 
 * Agora, basta reiniciar o computador e fazer o boot pelo pendrive.
  
+
+## Referencias ##
+
+* http://mikeos.berlios.de/write-your-own-os.html
+* http://support.microsoft.com/kb/q140418/
+* http://en.wikipedia.org/wiki/File_Allocation_Table
