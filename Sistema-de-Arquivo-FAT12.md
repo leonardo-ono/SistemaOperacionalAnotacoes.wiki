@@ -186,8 +186,13 @@ ler:
 	int 21h
 ```	
 
+## Convertendo LBA para CHS  ##
+
+* Veja a situação: você sabe, por exemplo, que o setor root directory começa no setor lógico 19. Mas afinal, como eu sei o setor, trilha e cabeça do disquete em que essa informação se encontra ? Para isso, consulte primeiro: [[http://en.wikipedia.org/wiki/Logical_block_addressing]];
+
 
 ## Referências ##
 
 * http://www.win.tue.nl/~aeb/linux/fs/fat/fat-1.html
 * http://www.eit.lth.se/fileadmin/eit/courses/eit015/FAT12Description.pdf
+* http://en.wikipedia.org/wiki/Logical_block_addressing
