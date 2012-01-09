@@ -84,7 +84,13 @@ sudo dd conv=notrunc if=boot.bin of=/dev/sdb
 ```
 
 * Agora, basta reiniciar o computador e fazer o boot pelo pendrive.
- 
+
+
+## Dúvidas ## 
+
+* Na mídia de original de floppy, a BIOS carrega o setor 0 e inicia a execução independente de ter o cabeçalho ?
+* Em outras mídias (CD e PENDRIVE), se não tiver o cabeçalho do FAT12 no setor de boot, não inicializa ?
+
 
 ## Referencias ##
 
