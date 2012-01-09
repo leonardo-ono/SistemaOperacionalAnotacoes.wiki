@@ -156,7 +156,7 @@ public class Fat12Test {
 ```
 
 
-### Código de exemplo em Assembly x86 para ler um setor do disquete ###
+## Código de exemplo em Assembly x86 para ler um setor do disquete ##
 ```
 ; Leonardo Ono 09/01/2011 16:16
 ; Gerar arquivo .COM
