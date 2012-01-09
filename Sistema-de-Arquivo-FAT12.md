@@ -178,7 +178,7 @@ ler:
 	mov al, 01h ; numero de setores a ler
 	
 	mov bx, data ; endereco para onde os dados lidos serao copiados
-	mov cx, 1 ; ch=0 trilha 0 / cl=1 setor 0 / cl=2 setor 1 ...
+	mov cx, 1 ; ch=0 cilindro 0 / cl=1 setor 0 / cl=2 setor 1 ...
 	mov dx, 0 ; dh=0 head 0 / dl=0 drive a:
 	int 13h
 	
