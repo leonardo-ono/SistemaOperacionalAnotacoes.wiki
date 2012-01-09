@@ -3,6 +3,7 @@
 ## Requisito ##
 
 * Sistema Operacional: Linux (estou usando Ubuntu 11.10)
+* Linguagens de programação: Assembly, Java
 
 
 ## Como criar um arquivo de imagem de disquete em branco ##
@@ -153,6 +154,37 @@ public class Fat12Test {
 
 }
 ```
+
+
+### Código de exemplo em Assembly x86 para ler um setor do disquete ###
+```
+; Leonardo Ono 09/01/2011 16:16
+; Gerar arquivo .COM
+;
+; Exemplo para ler um setor de um disquete
+; com 1 cluster/setor de 512 bytes
+;
+; Compilado com NASM
+
+	bits 16
+	org 100h
+
+start:
+	jmp ler
+
+	data resb 512 ; Area reservada de 512 bytes
+ler:
+	mov ah, 02h ; numero da funcao: ler setor
+	mov al, 01h ; numero de setores a ler
+	
+	mov bx, data ; endereco para onde os dados lidos serao copiados
+	mov cx, 1 ; ch=0 trilha 0 / cl=1 setor 0 / cl=2 setor 1 ...
+	mov dx, 0 ; dh=0 head 0 / dl=0 drive a:
+	int 13h
+	
+	mov ah, 4ch ; retorna ao DOS
+	int 21h
+```	
 
 
 ## Referências ##
