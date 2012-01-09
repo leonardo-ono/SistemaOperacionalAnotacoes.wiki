@@ -9,7 +9,7 @@
 
 * Para criar uma imagem de disquete 3'1/2 1.44MB (1474560 bytes):
 ```
-printf '\0%.0s' {1..1474560} > dsk.img  -> cria um arquivo em branco com 1474560 bytes
+printf '\\0%.0s' {1..1474560} > dsk.img  -> cria um arquivo em branco com 1474560 bytes
 mkfs.msdos dsk.img  -> formata como FAT12
 head -c 512 dsk.img
 ```
