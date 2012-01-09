@@ -7,6 +7,6 @@ Minhas anotacoes sobre Sistema Operacional.
 
 ## Topicos ##
 
-* [[Boot|http://xxx]
+* [[Boot|https://github.com/leonardo-ono/SistemaOperacionalAnotacoes/wiki/%23-Boot-%23]]
 * [[Sistema de Arquivo FAT12|http://xxx]
 
