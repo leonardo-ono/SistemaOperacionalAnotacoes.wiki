@@ -11,7 +11,8 @@
 ```
 printf '\\0%.0s' {1..1474560} > dsk.img  -> cria um arquivo em branco com 1474560 bytes
 mkfs.msdos dsk.img  -> formata como FAT12
-head -c 512 dsk.img
+
+head -c 512 dsk.img  -> da para ver o setor 0 de boot
 ```
 
 * Para montar:
