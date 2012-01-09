@@ -98,3 +98,4 @@ sudo dd conv=notrunc if=boot.bin of=/dev/sdb
 * http://support.microsoft.com/kb/q140418/
 * http://en.wikipedia.org/wiki/File_Allocation_Table
 * http://www.returninfinity.com/docs/BareMetal%20OS%20-%20Build%20and%20Install.html
+* http://www.osdever.net/tutorials/view/mixing-assembly-c
