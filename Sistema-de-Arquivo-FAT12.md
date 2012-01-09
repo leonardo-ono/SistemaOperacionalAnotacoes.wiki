@@ -153,3 +153,8 @@ public class Fat12Test {
 
 }
 ```
+
+
+## Referências ##
+
+* [[http://www.eit.lth.se/fileadmin/eit/courses/eit015/FAT12Description.pdf]]
