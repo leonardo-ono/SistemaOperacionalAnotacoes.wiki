@@ -282,3 +282,4 @@ inicio:
 * http://www.win.tue.nl/~aeb/linux/fs/fat/fat-1.html
 * http://www.eit.lth.se/fileadmin/eit/courses/eit015/FAT12Description.pdf
 * http://en.wikipedia.org/wiki/Logical_block_addressing
+* http://wwwusers.rdc.puc-rio.br/rmano/device.html
