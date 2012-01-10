@@ -190,6 +190,62 @@ ler:
 
 * Veja a situação: você sabe, por exemplo, que o setor root directory começa no setor lógico 19. Mas afinal, como eu sei o setor, trilha e cabeça do disquete em que essa informação se encontra ? Para isso, consulte primeiro: [[http://en.wikipedia.org/wiki/Logical_block_addressing]];
 
+* Codigo fonte em Assembly para conversao de LBA para CHS:
+```
+; Teste de rotina que converte LBA para CHS 
+; do disquete FAT12 fazendo a leitura do setor logico 19
+; para a memoria RAM.
+;
+; Exemplo de como funciona a conversao: 
+;
+; LBA (setor logico) = 1024
+;
+;    convertendo para CHS fica:
+;
+;    C=1024/(18*2)=28
+;    H=(1024/18)%2 = 0
+;    S=(1024%18)+1=16+1=17
+;
+; Referencia: en.wikipedia.org/wiki/Logical_block_addressing
+;
+; Autor: Leonardo Ono
+;  Data: 09/01/2011 23:55
+
+bits 16
+org 100h
+    jmp inicio
+
+    dados resb 512
+
+inicio:
+    mov cx, 19	    ; cx = LBA    
+    
+    mov ax, cx      ; ax = 1024
+    mov dl, 18      ; dl = 18d
+    div dl          ; al = 1024 (ax) / 18 (dl) = 56
+    inc ah          ; ah = 16 + 1 -> setor
+    push ax
+    
+    mov ah, 0       ; ax = 56
+    mov dl, 2   
+    div dl          ; al = 56 (ax) / 2 (dl) = 28 -> cilindro
+                    ; ah = 0 -> cabeca (head)     
+
+    mov ch, al      ; ch -> numero do cilindro
+    mov al, 1       ; al -> qtde de setores a ler
+    pop bx
+    mov cl, bh      ; cl -> numero do setor
+    mov dh, ah      ; dh -> numero da cabeca (head)
+    mov dl, 0       ; dl -> 0 = floppy A:
+    mov ah, 02h     ; no. funcao: read disk sector into memory
+    mov bx, cs
+    mov es, bx
+    mov bx, dados   ; joga os dados em es:bx
+    int 13h
+    
+    int 20h
+
+```
 
 ## Referências ##
 
