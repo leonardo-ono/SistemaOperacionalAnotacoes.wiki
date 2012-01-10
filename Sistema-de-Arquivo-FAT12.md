@@ -186,7 +186,7 @@ ler:
 	int 21h
 ```	
 
-## Convertendo LBA para CHS  ##
+## Convertendo LBA para CHS ##
 
 * Veja a situação: você sabe, por exemplo, que o setor root directory começa no setor lógico 19. Mas afinal, como eu sei o setor, trilha e cabeça do disquete em que essa informação se encontra ? Para isso, consulte primeiro: [[http://en.wikipedia.org/wiki/Logical_block_addressing]];
 
