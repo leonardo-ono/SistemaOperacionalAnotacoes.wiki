@@ -1,6 +1,6 @@
 # Sistema de Arquivo FAT12 #
 
-## Requisito ##
+## Tecnologias utilizadas ##
 
 * Sistema Operacional: Linux (estou usando Ubuntu 11.10)
 * Linguagens de programação: Assembly, Java
