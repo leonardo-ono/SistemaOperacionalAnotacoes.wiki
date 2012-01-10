@@ -22,6 +22,35 @@ mkdir /media/teste
 sudo mount -t vfat -o loop dsk.img /media/teste/
 ```
 
+
+## Media Type Descriptor ##
+* Encontrei nesse site: http://www.win.tue.nl/~aeb/linux/fs/fat/fat-1.html
+```
+The ancient media descriptor type codes are:
+
+For 8" floppies:
+fc, fd, fe - Various interesting formats
+
+For 5.25" floppies:
+Value  DOS version  Capacity  sides  tracks  sectors/track
+ff     1.1           320 KB    2      40      8
+fe     1.0           160 KB    1      40      8
+fd     2.0           360 KB    2      40      9
+fc     2.0           180 KB    1      40      9
+fb                   640 KB    2      80      8
+fa                   320 KB    1      80      8
+f9     3.0          1200 KB    2      80     15
+
+For 3.5" floppies:
+Value  DOS version  Capacity  sides  tracks  sectors/track
+fb                   640 KB    2      80      8
+fa                   320 KB    1      80      8
+f9     3.2           720 KB    2      80      9
+f0     3.3          1440 KB    2      80     18
+f0                  2880 KB    2      80     36
+```
+
+
 ## Exemplo em Java para acessar FAT12 ##
 ```
 package teste;
