@@ -109,4 +109,23 @@ pm:
 	times 	510-($-$$) db 0h
 	dw	0AA55h
 ```
+
+stdio.inc (só funciona no modo real)
+```
+	bits 16
+
+puts16:
+	pusha
+.loop:
+	lodsb
+	or	al, al
+	jz	puts16done
+	mov	ah, 0eh
+	int	10h
+	jmp	.loop
+	popa
+puts16done:
+	popa
+	ret
+```
 	
