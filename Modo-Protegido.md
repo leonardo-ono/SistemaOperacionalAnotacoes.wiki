@@ -128,4 +128,9 @@ puts16done:
 	popa
 	ret
 ```
+
+## Referências ##
+
+* http://www.brokenthorn.com/Resources/OSDev8.html <-- esse aqui eh que funcionou para mim
+* http://prodebug.sourceforge.net/pmtut.html
 	
