@@ -2,8 +2,10 @@
 
 
 ## PS/2 AUX ##
-* Le dados do mouse PS/2 ou USB (que simula o PS/2);
 * Mostrar como manipular o mouse diretamente fazendo uma comunicação direta com hardware, ou seja, sem utilizar INT 33H;
+* Le dados do mouse PS/2 (funcionou no Virtual Box, QEMU, e no computador real);
+* Boot pelo USB so funcionou em placas mais recentes;
+* Mouse USB não funcionou;
 
 
 ## Codigo Fonte em Assembly ##
