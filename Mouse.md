@@ -1,8 +1,10 @@
 # Mouse #
 
+
 ## PS/2 AUX ##
 * Le dados do mouse PS/2 ou USB (que simula o PS/2);
 * Mostrar como manipular o mouse diretamente fazendo uma comunicação direta com hardware, ou seja, sem utilizar INT 33H;
+
 
 ## Codigo Fonte em Assembly ##
 * Funcionou :o) ... Mostra um cursor na tela que se movimenta conforme o mouse:
@@ -214,4 +216,6 @@ print_char_at_xy:
 ```
 
 
+## Referências ##
+*http://wiki.osdev.org/Mouse_Input
 
