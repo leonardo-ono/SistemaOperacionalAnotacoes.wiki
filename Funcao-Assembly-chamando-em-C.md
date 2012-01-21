@@ -1,5 +1,12 @@
 # Funcao Assembly chamando em C #
 
+## Requisitos ##
+* Sistema operacional: linux
+* Nasm
+* GCC 
+
+
+## Código fonte exemplo ##
 * Criando funcao **somar** em Assembly. Arquivo **somar.asm**
 ```
 	bits 32
@@ -31,3 +38,7 @@ nasm -f elf somar.asm -o somar.o
 gcc -o teste.bin teste.c somar.o
 ./teste.bin
 ```
+
+
+## Referências ##
+* http://courses.engr.illinois.edu/ece390/books/labmanual/c-prog-mixing.html
