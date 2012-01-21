@@ -1,7 +1,7 @@
 # Funcao Assembly chamando em C #
 
-## Requisitos ##
-* Sistema operacional: linux
+## Ferramentas utilizadas ##
+* Sistema operacional GNU/Linux
 * Nasm
 * GCC 
 
