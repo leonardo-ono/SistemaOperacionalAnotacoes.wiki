@@ -80,7 +80,7 @@ main:
 * Compilar com:
 ```
 gcc -c somar.c -o somar.o
-nasm -f elf teste.asm -teste.o
+nasm -f elf teste.asm -o teste.o
 gcc -o teste.bin teste.o somar.o
 ./teste.bin
 ```
