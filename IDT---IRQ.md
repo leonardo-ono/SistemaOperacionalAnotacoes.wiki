@@ -2,9 +2,8 @@
 
 
 ## Introdução ##
-* Funcinou :o) !
 * Código exemplo que entra no modo protegido 32 bits
-* Remapeia as interrupções 0-15 para 32-47
+* Remapeia as interrupções 0-15 para 32-47. **Obs.:** sem o remapeamento, o IRQ0 (tickcount) vai estar setado para interrupção número 8 e teclado, interrupção número 9.
 * Exibe na tela (em forma de caracteres) as interrupções que estao sendo chamadas no momento. Dá para ver o tickcount e o scancode quando alguma tecla é pressionada;
 
 
