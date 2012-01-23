@@ -1,6 +1,19 @@
 # IRQ #
 
+
+## Introdução ##
 * Funcinou :o) !
+* Código exemplo que entra no modo protegido 32 bits
+* Remapeia as interrupções 0-15 para 32-47
+* Exibe na tela (em forma de caracteres) as interrupções que estao sendo chamadas no momento. Dá para ver o tickcount e o scancode quando alguma tecla é pressionada;
+
+
+## Ferramentas utilizadas ##
+* SO: GNU/Linux
+* Nasm / Assembly
+* Make
+* QEMU
+* Java (só para ajudar)
 
 
 ## Código fonte exemplo em Assembly ##
