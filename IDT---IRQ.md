@@ -11,7 +11,7 @@
 * SO: GNU/Linux
 * Nasm / Assembly
 * Make
-* QEMU
+* QEMU / Bochs / Virtual Box / Maquina real (funcionou em todos)
 * Java (só para ajudar)
 
 
