@@ -61,9 +61,9 @@ inicio:
 
 	mov	eax, cr0
 	or	eax, 1
-	mov	cr0, eax
+	mov	cr0, eax ; muda para o modo protegido
 
-	jmp	8h:inicio32bits
+	jmp	8h:inicio32bits ; jmp far para carregar o CS adequadamente e entrar em 32 bits
 
 inicio32bits:
 	bits	32
@@ -72,6 +72,8 @@ inicio32bits:
 	mov	es, ax
 	mov	fs, ax
 	mov	gs, ax
+	mov	ss, ax
+	mov	sp, 0ffffh ; seta a pilha num endereço "qualquer"
 
 ; ===================================================
 remap_irqs:
