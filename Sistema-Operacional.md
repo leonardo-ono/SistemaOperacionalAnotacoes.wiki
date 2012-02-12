@@ -11,3 +11,6 @@ Minhas anotacoes sobre Sistema Operacional.
 * [[Sistema de Arquivo FAT12|https://github.com/leonardo-ono/SistemaOperacionalAnotacoes/wiki/Sistema-de-Arquivo-FAT12]]
 * [[Modo Protegido|https://github.com/leonardo-ono/SistemaOperacionalAnotacoes/wiki/Modo-Protegido]]
 * [[IDT/IRQ|https://github.com/leonardo-ono/SistemaOperacionalAnotacoes/wiki/IDT---IRQ]]
+
+## Links Interessantes ##
+* [[http://www.leliork.com/]] - Contem links para outros SO's feitos por hobbie.
