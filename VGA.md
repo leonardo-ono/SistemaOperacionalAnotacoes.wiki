@@ -3,6 +3,8 @@
 ## Referencias ##
 
 * [[http://www.wagemakers.be/english/doc/vga]]
+* [[http://www.scs.stanford.edu/nyu/04fa/lab/hardware/vgadoc/VGABIOS.TXT]]
+
 
 ## Exemplo ##
 ```
