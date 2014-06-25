@@ -7,6 +7,7 @@
 * [[http://www.monstersoft.com/tutorial1/VESA_intro.html]]
 * [[http://www.monstersoft.com/tutorial1/VESA_pixel.html]]
 * [[https://docs.google.com/document/d/1NodTBBJCTeich5L5ra-05fNQkZ2PT1G6NTBYjGXmO3w/preview]] put pixel in svga
+* [[https://docs.google.com/document/d/1NodTBBJCTeich5L5ra-05fNQkZ2PT1G6NTBYjGXmO3w/preview]]
 
 
 ## Exemplo ##
