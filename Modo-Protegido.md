@@ -133,4 +133,6 @@ puts16done:
 
 * http://www.brokenthorn.com/Resources/OSDev8.html <-- esse aqui eh que funcionou para mim
 * http://prodebug.sourceforge.net/pmtut.html
+* http://www.monstersoft.com/tutorial1/PM_intro.html
+
 	
