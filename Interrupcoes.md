@@ -56,3 +56,79 @@ denovo:
 
 ```
 
+
+## Prototipo de multithreading ## 
+```
+   org 100h
+
+   cli
+      mov ax, 0
+      mov es, ax
+      mov ax, [es:16h*4]
+      mov word [cs:offs_ant], ax
+      mov ax, [es:16h*4+2]
+      mov word [cs:segm_ant], ax
+
+      mov word [es:16h*4], myfunc
+      mov word [es:16h*4+2], cs
+   sti
+   
+   mov dx, fim
+   int 27h
+
+
+myfunc:
+   pusha
+   mov al, [cs:msg]
+   mov bx, 0b800h
+   mov ds, bx
+   mov [0], al
+   mov [1], al
+   inc byte [cs:msg]
+
+   ;iret
+   and al, 1
+   cmp al, 1
+   jz runThreadA
+
+	   mov ah, 0eh
+	   mov al, 'B'
+	   int 10h
+   
+
+   jmp cont_exec
+runThreadA:
+
+	   mov ah, 0eh
+	   mov al, 'A'
+	   int 10h
+
+cont_exec:
+   popa
+
+   jmp far [cs:offs_ant]
+
+offs_ant dw 0
+segm_ant dw 0
+msg      db 41
+
+threads  dw threadA, threadB
+
+
+threadA:
+   mov ah, 0eh
+   mov al, 'C'
+   int 10h
+   jmp threadA
+
+
+threadB:
+   mov ah, 0eh
+   mov al, 'D'
+   int 10h
+   jmp threadB
+
+fim:
+
+```
+
