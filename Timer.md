@@ -1,0 +1,4 @@
+# Timer #
+
+* [[http://www.intel-assembler.it/portale/5/high-precision-timer-clock/source-code-fast-timer-8259-c-asm.asp]]
+
