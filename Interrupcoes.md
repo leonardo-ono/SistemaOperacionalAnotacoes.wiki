@@ -7,6 +7,8 @@
 
 When interrupts occur in real mode, the FLAGS register is pushed onto the stack, followed by CS, then IP. The iret instruction restores CS:IP and FLAGS, allowing the interrupted program to continue unaffected. For hardware interrupts, all other registers (including the general-purpose registers) must be explicitly preserved (e.g. if an interrupt routine makes use of AX, it should push AX when it begins and pop AX when it ends). It is good practice for software interrupts to preserve all registers except those containing return values. More importantly, any registers that are modified must be documented.
 
+* [[http://retired.beyondlogic.org/interrupts/interupt.htm#1]]
+
 
 ## Sobreescrevendo int 16h (teclado) ##
 
