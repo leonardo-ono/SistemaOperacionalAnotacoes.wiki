@@ -1,5 +1,6 @@
 # Timer #
 
+* [[http://stackoverflow.com/questions/21159413/x86-assembler-interrupt-9-code]] EOI
 * [[http://www.intel-assembler.it/portale/5/high-precision-timer-clock/source-code-fast-timer-8259-c-asm.asp]]
 
 ```
