@@ -118,6 +118,32 @@ times 1048576-($-$$) db 0
 
 ```
 
+* Outro exemplo:
+```
+   org 7c00h
+
+   jmp start
+
+msg db "M y   f i r s t   O S   ! "
+
+start:
+
+   mov ax, cs
+   mov ds, ax
+   mov ax, 0b800h
+   mov es, ax
+   mov si, msg
+   mov di, 0
+   mov cx, 26
+
+   rep movsb
+
+   jmp $
+
+times 512-($-$$) db 0
+
+```
+
 
 ## Dúvidas ## 
 
