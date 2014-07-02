@@ -86,6 +86,39 @@ sudo dd conv=notrunc if=boot.bin of=/dev/sdb
 * Agora, basta reiniciar o computador e fazer o boot pelo pendrive.
 
 
+## Outra forma alternativa ##
+
+* Basta montar o codigo fonte abaixo para o arquivo boot.dsk e já pode dar um boot por exemplo diretamente no VirtualBox.
+```
+   org 7c00h
+
+   jmp start
+
+msg db "My first OS !", 0
+
+start:
+   mov bx, 0
+
+next:
+   mov ah, 0eh
+   mov al, [cs:bx+msg]
+
+   cmp al, 0
+   jz fim
+
+   int 10h
+   inc bx
+   jmp next
+
+fim:
+   mov ah, 4ch
+   int 21h
+
+times 1048576-($-$$) db 0
+
+```
+
+
 ## Dúvidas ## 
 
 * Na mídia de original de floppy, a BIOS carrega o setor 0 e inicia a execução independente de ter o cabeçalho ?
