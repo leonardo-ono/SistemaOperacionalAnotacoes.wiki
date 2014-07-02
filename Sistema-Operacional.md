@@ -16,5 +16,6 @@ Minhas anotacoes sobre Sistema Operacional.
 * [[http://www.leliork.com/]] - Contem links para outros SO's feitos por hobbie.
 * [[http://www.brokenthorn.com/Resources/OSDevIndex.html]]
 * [[http://www.jamesmolloy.co.uk/tutorial_html/]]
+* [[http://www.osdever.net/tutorials/]]
 
 
