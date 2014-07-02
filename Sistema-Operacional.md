@@ -17,5 +17,7 @@ Minhas anotacoes sobre Sistema Operacional.
 * [[http://www.brokenthorn.com/Resources/OSDevIndex.html]]
 * [[http://www.jamesmolloy.co.uk/tutorial_html/]]
 * [[http://www.osdever.net/tutorials/]]
+* [[http://www.osdevbrasil.net/]]
+
 
 
