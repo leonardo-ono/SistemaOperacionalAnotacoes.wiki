@@ -18,6 +18,6 @@ Minhas anotacoes sobre Sistema Operacional.
 * [[http://www.jamesmolloy.co.uk/tutorial_html/]]
 * [[http://www.osdever.net/tutorials/]]
 * [[http://www.osdevbrasil.net/]]
-
+* [[http://himmele.blogspot.com.br/2011/07/build-your-own-operating-system.html]]
 
 
