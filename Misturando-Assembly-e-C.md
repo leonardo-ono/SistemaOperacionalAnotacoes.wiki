@@ -12,9 +12,9 @@
 ```
 	bits 32
 
-global	somar
+global	_somar
 
-somar:
+_somar:
 	mov ebx, esp
 	mov eax, [ebx+4]
 	mov ecx, [ebx+8]
@@ -87,4 +87,4 @@ gcc -o teste.bin teste.o somar.o
 
 
 ## Referências ##
-* http://courses.engr.illinois.edu/ece390/books/labmanual/c-prog-mixing.html
+* http://www.dreamincode.net/forums/topic/232120-calling-assembly-routines-from-c/
