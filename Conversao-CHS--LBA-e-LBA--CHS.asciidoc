@@ -1,0 +1,181 @@
+# Conversao CHS->LBA e LBA->CHS #
+
+## Notas ##
+
+* No setor de boot, ao ler os setores do disco utizilando a função INT 13H, usando uma image, por exemplo, de um disquete floppy 1.44mb, precisa-se tomar cuidado na hora de converter o CHS para LBA, pois intuitivamente podemos pressupor erradamente que o número máximo de CHS neste caso é C=80 (numero de trilhas), H=2, S=18 (setores por trilha);
+
+* Acontece que ao se utilizar a INT 13H, bios mapeia o lba para chs uma geometria alterada que provavelmente nao será a que esta especificado no BPB (Bios Parameter Block) e segue a tabela abaixo:
+```
+Disk size      Sectors/track    Heads   Cylinders
+1 < X ≤ 504 MiB           63    16      X / (63 × 16 × 512)
+504 MiB < X ≤ 1008 MiB    63    32      X / (63 × 32 × 512)
+1008 MiB < X ≤ 2016 MiB   63    64      X / (63 × 64 × 512)
+2016 MiB < X ≤ 4032 MiB   63    128     X / (63 × 128 × 512)
+4032 MiB < X ≤ 8032.5 MiB 63    255     X / (63 × 255 × 512)
+```
+Referencia: https://en.wikipedia.org/wiki/Logical_block_addressing
+
+* Portanto, o jeito mais seguro é antes utilizar uma outra função, ah=08h da INT 13H, para obter o numero correto do CHS (https://en.wikipedia.org/wiki/INT_13H);
+
+* Só então deixando claro: o número de CHS retornado dependente então da mídia, por exemplo se você gravar a imagem do SO para um pendrive de 1GB, a função ah=08 da INT 13H irá retornar C=520, H=64 e S=63 mesmo que você tenha gravado uma imagem de disco floppy de 1.44mb.
+
+## Codigo assembly que utilizei para testar ##
+```
+	org 7c00h
+start:
+	mov ah, 0eh
+	mov al, dl
+	int 10h
+
+; BPB Bios Parameter Block
+;https://jdebp.eu/FGA/bios-parameter-block.html
+
+; https://en.wikipedia.org/wiki/Logical_block_addressing
+; LBA-assisted translation[edit]
+; -> When the BIOS is configured to use a disk in LBA-assisted translation mode, the BIOS accesses the hardware using LBA mode, but also presents a translated CHS geometry via the INT 13h interface. The number of cylinders, heads, and sectors in the translated geometry depends on the total size of the disk, as shown in the following table.[3]
+
+; quando acessamos o disco atraves do bios 13h
+; o bios mapeia o lba para chs com a geometria que
+; pode nao ser a que esta especificado no bpb (bios parameter block)
+; portanto, para obter o numero correto do chs, eh necessario
+; utilizar a funcao ah=08h da int 13h (https://en.wikipedia.org/wiki/INT_13H)
+	mov ax, 0
+	mov es, ax
+	mov di, ax
+	mov ah, 08h
+	; dl already set
+	int 13h
+
+	; print number of heads
+	mov ah, 0eh
+	mov al, dh
+	add al, '0'
+	int 10h
+
+	; print number of sectors
+	mov ah, 0eh
+	mov al, cl
+	and al, 00111111b
+	add al, '0'
+	int 10h
+
+	; print number of cylinders
+	mov ah, 0eh
+	mov al, cl
+	and al, 11000000b
+	add al, '0'
+	int 10h
+
+	mov ah, 0eh
+	mov al, ch
+	add al, '0'
+	int 10h
+
+	hlt
+
+	times 510-($-$$) db 0
+	dw 0aa55h
+kernel:
+	times (2880*512)-($-$$) db 0
+	;times (1073741824)-($-$$) db 0
+```
+
+## Exemplo em Java para conversão ##
+```
+package javaconvertchstolba;
+
+/**
+ * references:
+ * http://www.brokenthorn.com/Resources/OSDev20.html
+ * https://wiki.osdev.org/LBA
+ * https://github.com/leonardo-ono/SistemaOperacionalAnotacoes/wiki/Sistema-de-Arquivo-FAT12
+ * 
+ * obs.: a numeracao do setor começa de 1~n enquanto cylinder e head começa do zero.
+ * 
+ * @author leonardo
+ */
+public class JavaConvertCHStoLBA {
+    
+    public static class CHS {
+        int c;
+        int h;
+        int s;
+    }
+    
+    /**
+     * CHS -> LBA and LBA->CHS example
+     * for 3 1/2" 1.44mb floppy disk 
+     * (cylinder/track=80 head=2 sectors_per_track=18) 
+     * 512 bytes per sector / 1 sector = 1 cluster
+     * 2880 total number of sectors (2880 * 512 = 1474560)
+     * 
+     * @param args the command line arguments
+     */
+    public static void main(String[] args) {
+        int totalSectors = 2880;
+        CHS result = new CHS();
+        for (int lba=0; lba < totalSectors; lba++) {
+            System.out.printf("lba=%d -> ", lba);
+            convertLBAtoCHS(lba, result);
+            convertCHStoLBA(result.c, result.h, result.s);
+            System.out.println();
+        }
+    }
+    
+    //https://en.wikipedia.org/wiki/Logical_block_addressing
+    //    C = LBA / (HPC * SPT)
+    //    H = (LBA / SPT) % HPC
+    //    S = (LBA % SPT) + 1
+    //
+    //    C, H and S are the cylinder number, the head number, and the sector number
+    //    LBA is the logical block address
+    //    HPC is the maximum number of heads per cylinder (reported by disk drive, typically 16 for 28-bit LBA)
+    //    SPT is the maximum number of sectors per track (reported by disk drive, typically 63 for 28-bit LBA)
+    public static void convertLBAtoCHS(int lba, CHS result) {
+        // final int NUMBER_OF_CYLINDERS = 80;
+        final int NUMBER_OF_HEADS = 2;
+        final int NUMBER_OF_SECTORS_PER_TRACK = 18;
+        int track = lba / (NUMBER_OF_HEADS * NUMBER_OF_SECTORS_PER_TRACK);
+        int head = (lba / NUMBER_OF_SECTORS_PER_TRACK) % NUMBER_OF_HEADS;
+        int sector = (lba % NUMBER_OF_SECTORS_PER_TRACK) + 1;
+        System.out.printf("C=%d H=%d S=%d\n", track, head, sector);
+        result.c = track;
+        result.h = head;
+        result.s = sector;
+    }
+    
+    // https://wiki.osdev.org/LBA
+    // algorithm exclusive only for 1.44mb floppy disks
+    public static void convertLBAtoCHS2(int lba, CHS result) {
+        // final int NUMBER_OF_CYLINDERS = 80;
+        // final int NUMBER_OF_HEADS = 2;
+        final int NUMBER_OF_SECTORS_PER_TRACK = 18;
+        int track = (lba / (NUMBER_OF_SECTORS_PER_TRACK * 2));
+        int head = lba % (NUMBER_OF_SECTORS_PER_TRACK * 2) / NUMBER_OF_SECTORS_PER_TRACK;
+        int sector = (lba % NUMBER_OF_SECTORS_PER_TRACK) + 1;
+        System.out.printf("C=%d H=%d S=%d\n", track, head, sector);
+        result.c = track;
+        result.h = head;
+        result.s = sector;
+    }
+    
+    // https://en.wikipedia.org/wiki/Cylinder-head-sector#Cylinders
+    // lba = (c * Nheads + h) * Nsectors + (s − 1)
+    public static void convertCHStoLBA(int c, int h, int s) {
+        final int NUMBER_OF_HEADS = 2;
+        final int NUMBER_OF_SECTORS_PER_TRACK = 18;
+        int lba = (c * NUMBER_OF_HEADS + h) * NUMBER_OF_SECTORS_PER_TRACK + (s - 1);
+        System.out.printf("converting C=%d H=%d S=%d -> lba=%d\n", c, h, s, lba);
+    }
+    
+}
+```
+
+## Referências ##
+
+* http://www.brokenthorn.com/Resources/OSDev20.html
+* https://wiki.osdev.org/LBA
+* https://github.com/leonardo-ono/SistemaOperacionalAnotacoes/wiki/Sistema-de-Arquivo-FAT12
+* https://jdebp.eu/FGA/bios-parameter-block.html
+* https://en.wikipedia.org/wiki/Logical_block_addressing
+* https://en.wikipedia.org/wiki/INT_13H
