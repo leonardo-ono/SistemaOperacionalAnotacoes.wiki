@@ -1,0 +1,110 @@
+# Acessando HD via PIO #
+
+## Notas ##
+
+* Se voce estiver programando um SO em modo protegido, nao é possível utilizar a função INT 13H da BIOS
+* Uma alternativa para acessar HD's é usando PIO através das instruções assembly IN e OUT
+* Voce pode acessar os setores tanto em CHS quanto LBA
+* O codigo fonte abaixo funcionou no emulador Bochs, criar uma imagem do disco FLAT e configurando como HD
+* No virtual box, parece nao aceita o arquivo FLAT entao tive que converter primeiro para o formato 
+```
+	<Virtual Box Folder>\VBoxManage.exe convertfromraw test.dsk test.vdi --format vdi
+```
+* fazendo o boot pelo pendrive numa máquina real parece nao funcionar. nao sei se alterando o I/O base para um valor correto funcionaria. Mas de todos os computadores que eu testei, a BIOS de todos reconheceram o pendrive de 2gb como HD pois DL está setado como 80H. Precisa fazer mais testes depois
+
+
+## Codigo fonte exemplo ##
+
+```
+; http://www.osdever.net/tutorials/view/lba-hdd-access-via-pio
+; http://wiki.osdev.org/ATA_read/write_sectors
+; http://forum.osdev.org/viewtopic.php?t=12268
+; http://wiki.osdev.org/ATA_PIO_Mode
+
+; http://stanislavs.org/helppc/ports.html
+; http://www.flingos.co.uk/docs/reference/IO-Ports/
+
+	bits 16
+	org 7c00h
+
+start:
+	mov ah, 0eh
+	mov al, dl
+	int 10h
+
+ 	mov ah, 0
+	int 16h ; wait for key
+
+; ref: https://wiki.osdev.org/ATA_PIO_Mode
+;Drive / Head Register (I/O base + 6)
+;Bit	Abbreviation	Function
+;0 - 3		In CHS addressing, bits 0 to 3 of the head. In LBA addressing, bits 24 to 27 of the block number.
+;4	DRV	Selects the drive number.
+;5	1	Always set.
+;6	LBA	Uses CHS addressing if clear or LBA addressing if set.
+;7	1	Always set.
+	mov dx, 1f6h
+	mov al, 0e0h ; ??? 
+	out dx, al
+
+
+	mov dx, 1f1h
+	mov al, 0
+	out dx, al ; send null 
+
+	mov dx, 1f2h
+	mov al, 1 ; number of sectors
+	out dx, al
+
+	mov dx, 1f3h
+	mov al, 1 ; bits 0-7 of lba
+	out dx, al
+
+	mov dx, 1f4h
+	mov al, 0 ; bits 8-15 of lba
+	out dx, al
+
+	mov dx, 1f5h
+	mov al, 0 ; bits 16-23 of lba
+	out dx, al
+
+	mov dx, 1f7h
+	mov al, 20h
+	out dx, al
+
+	mov ah, 0
+	int 16h ; wait for key
+
+	mov cx, 512
+nextByte:
+	mov dx, 1f0h
+	in ax, dx
+	mov bx, ax
+
+	mov ah, 0eh
+	; mov al, [data]
+	int 10h
+
+	mov ah, 0eh
+	mov al, bh
+	int 10h
+
+	loop nextByte
+
+loop:
+	nop
+	nop
+	nop
+	jmp loop
+
+	times 510 - ($ - $$) db 0
+	dw 0aa55h
+
+
+data:
+	db "ABCDEF"
+	;times (512 * 2880)-($-$$) db '%'
+	times 16736256-($-$$) db '%'
+	;times (4 * 512 * 2880)-($-$$) db '%'
+
+```
