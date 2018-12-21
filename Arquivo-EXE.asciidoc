@@ -1,6 +1,6 @@
 # Arquivo EXE #
 
-## Segment realocation fix program ###
+## Segment realocation fix program ##
 
 * O programa abaixo le a tabela de realocacao do header e corrige simulando a execucacao de um programa EXE realizado pelo DOS
 * Desta forma, o programa pode ser executado fazendo um JMP para o inicio do codigo abaixo.
