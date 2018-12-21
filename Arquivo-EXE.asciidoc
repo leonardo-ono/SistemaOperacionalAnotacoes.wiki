@@ -28,6 +28,7 @@ next_relocation:
 	mov es, dx
 	mov di, [bx + exe_header] ; offset de relocacao
 	add [es:di], ax
+	add bx, 4
 	loop next_relocation
 
 set_init_regs:
