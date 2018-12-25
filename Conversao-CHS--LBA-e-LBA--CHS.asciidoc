@@ -17,7 +17,7 @@ Referencia: https://en.wikipedia.org/wiki/Logical_block_addressing
 
 * Portanto, o jeito mais seguro é antes utilizar uma outra função, ah=08h da INT 13H, para obter o numero correto do CHS (https://en.wikipedia.org/wiki/INT_13H);
 
-* Só então deixando claro: o número de CHS retornado dependente então da mídia, por exemplo se você gravar a imagem do SO para um pendrive de 1GB, a função ah=08 da INT 13H irá retornar C=520, H=64 e S=63 mesmo que você tenha gravado uma imagem de disco floppy de 1.44mb.
+* Só então deixando claro: o número de CHS retornado dependente então de como a BIOS reconhece a mídia, por exemplo se você gravar a imagem do SO para um pendrive de 1GB, a função ah=08 da INT 13H irá normalmente reconhecer como HD e retornar C=520, H=64 e S=63 mesmo que você tenha gravado uma imagem de disco floppy de 1.44mb. 
 
 ## Codigo assembly que utilizei para testar ##
 ```
@@ -79,6 +79,161 @@ kernel:
 	times (2880*512)-($-$$) db 0
 	;times (1073741824)-($-$$) db 0
 ```
+
+codigo boot um pouco mais sofisticado que exibe o numero de cylinders, headers e sectors em string decimal:
+```
+org 7c00h
+
+		jmp short data_start
+		nop
+
+		; Bios Parameter Block
+		db 0x4D, 0x53, 0x44, 0x4F, 0x53, 0x35, 0x2E, 0x30, 0x00
+		db 0x02, 0x01, 0x01, 0x00, 0x02, 0xE0, 0x00, 0x40, 0x0B, 0xF0, 0x09, 0x00
+		db 0x12, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+		db 0x00, 0x00, 0x29, 0x04, 0xB9, 0x2C, 0x6C, 0x4E, 0x4F, 0x20, 0x4E, 0x41
+		db 0x4D, 0x45, 0x20, 0x20, 0x20, 0x20, 0x46, 0x41, 0x54, 0x31, 0x32, 0x20
+		db 0x20, 0x20
+
+data_start:
+	jmp short boot_loader
+
+	cylinders dw 0
+	headers   dw 0
+	sectors   dw 0
+
+	cylinders_msg db "cylinders: ", 0	
+	headers_msg   db "  headers: ", 0	
+	sectors_msg   db "  sectors: ", 0	
+
+boot_loader:
+	.setup_registers:
+		mov ax, 50h
+		mov ss, ax
+		mov sp, 1024
+
+		mov ax, cs
+		mov ds, ax
+
+	.read_drive_parameters:
+		mov ax, 0
+		mov es, ax
+		mov di, 0
+		mov ah, 8h
+		; dl already set
+		int 13h
+		
+		mov ax, 0
+		mov al, dh
+		inc ax
+		mov [headers], ax
+
+		mov ax, cx
+		and ax, 111111b ; al and 00111111b contem os 6 bits para os setores
+		mov [sectors], ax
+
+		mov ax, cx ; ch contem os 8 low bits 2 al and 11000000b contem os 2 high bits 
+		shr al, 6
+		xchg ah, al
+		inc ax
+		mov [cylinders], ax
+
+	.print_drives_info:
+		call _println
+
+		push cylinders_msg
+		call _print_str
+		add sp, 2
+		push word [cylinders]
+		call _print_n
+		add sp, 2
+		call _println
+
+		push headers_msg
+		call _print_str
+		add sp, 2
+		push word [headers]
+		call _print_n
+		add sp, 2
+		call _println
+
+		push sectors_msg
+		call _print_str
+		add sp, 2
+		push word [sectors]
+		call _print_n
+		add sp, 2
+		call _println
+
+	.wait_for_key:
+		mov ah, 0
+		int 16h
+
+		hlt
+
+; void println();
+_println:
+		mov ah, 0eh
+		mov al, 13 ; cr
+		int 10h
+		mov ah, 0eh
+		mov al, 10 ; ln
+		int 10h
+		ret
+
+; void print_n(unsigned int value);
+_print_n:
+		push bp
+		mov bp, sp  
+		mov cx, 0
+	.next_digit:
+		mov dx, 0
+		mov ax, [bp + 4]
+		mov bx, 10
+		div bx
+		mov [bp + 4], ax
+		push dx
+		inc cx
+		cmp word [bp + 4], 0
+		ja .next_digit
+	.print_next_digit:        
+		pop ax
+		mov ah, 0eh
+		add al, '0'
+		int 10h
+		loop .print_next_digit
+    	.exit:
+		pop bp
+		ret
+
+; print_str(unsigned char *text);
+_print_str:
+		push bp
+		mov bp, sp
+		push si
+		mov bx, [bp + 4]
+		mov si, 0
+	.next_char:
+		mov ah, 0eh
+		mov al, [bx + si]
+		cmp al, 0
+		jz .end
+		int 10h
+		inc si
+		jmp .next_char
+	.end:
+		pop si
+		pop bp
+		ret
+
+
+	times 510-($-$$) db 0
+	dw 0aa55h
+```
+* testando com qemu-system-x86_64 os.dsk -> c=1 h=16 s=63
+* testando com qemu-system-x86_64 -fda os.dsk -> c=80 h=2 s=18
+* testando virtualbox como floppy -> c=80 h=2 s=18
+
 
 ## Exemplo em Java para conversão ##
 ```
