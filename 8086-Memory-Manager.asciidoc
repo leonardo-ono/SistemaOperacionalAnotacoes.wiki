@@ -386,6 +386,8 @@ free:
 		mov bl, 0
 		call setMemoryStatus
 		inc ax
+		cmp ax, MEMORY_BLOCKS_COUNT
+		jae free_success
 		call getMemoryStatus
 		cmp bl, 3
 		jz free_release_next_block
