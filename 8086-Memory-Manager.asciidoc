@@ -399,3 +399,7 @@ free:
 		ret
 		
 ```
+
+## Referencias ##
+
+* https://wiki.osdev.org/Memory_Map_(x86)
