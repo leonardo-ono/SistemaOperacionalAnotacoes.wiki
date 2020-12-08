@@ -75,8 +75,7 @@ gdt_end:
 
 ## Dúvidas ##
 * Toda a região da memória acima de 1mb é livre para o uso ? Ou algumas partes são reservadas (por exemplo, para memory mapping) ?
-* Por que este modo não foi o padrão ao invés do DOS extenders ?
-
+* Por que este modo não foi o padrão ao invés do DOS extenders ? R: https://wiki.ultimacodex.com/wiki/Voodoo_Memory_Manager
 
 ## Referências ##
 * https://wiki.osdev.org/Unreal_Mode
