@@ -76,6 +76,8 @@ gdt_end:
 ## Dúvidas ##
 * Toda a região da memória acima de 1mb é livre para o uso ? Ou algumas partes são reservadas (por exemplo, para memory mapping) ?
 * Por que este modo não foi o padrão ao invés do DOS extenders ? R: https://wiki.ultimacodex.com/wiki/Voodoo_Memory_Manager
+* Em unreal mode, ao setar o DS para qualquer valor, há lugares que falam que isso irá retornar para o real mode (https://stackoverflow.com/questions/40223669/changing-to-unreal-mode-processor-crash) mas nos testes que eu fiz, isso não acontenceu. Por garantia, tem ate exemplos em que usam o FS e GS no lugar de DS.
+
 
 ## Referências ##
 * https://wiki.osdev.org/Unreal_Mode
